@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASISTEM — Tríptico / Folleto Web | Antonio Itriago</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .triptych-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+      .panel { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  <!-- Barra superior -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="font-extrabold tracking-tight text-lg">ASISTEM</span>
+        <span class="text-slate-400 text-sm ml-2">Control de Asistencia PWA · Folleto Tríptico</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setView('triptych')" id="btn-triptych" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white">Vista Tríptico</button>
+        <button onclick="setView('panels')" id="btn-panels" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">Paneles Apilados</button>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Tríptico de 3 paneles -->
+    <div id="triptych-container" class="triptych-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Panel 1: Portada -->
+      <section class="panel bg-slate-900 text-white rounded-2xl p-7 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-full mb-5">
+            PWA · Geolocalización · Biometría
+          </span>
+          <h1 class="text-4xl font-extrabold tracking-tight mb-2">ASISTEM</h1>
+          <p class="text-blue-200 font-medium text-lg mb-5">
+            Control de Asistencia Inteligente sin Relojes Físicos
+          </p>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Aplicación Web Progresiva diseñada para empresas, clínicas, plantas y equipos en campo que requieren trazabilidad real de entradas, salidas, turnos y cierres auditados.
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Geocerca Interactiva (Leaflet)</strong>
+              <span class="text-slate-300 text-xs">Validación GPS por sede o radio operativo autorizado.</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Prueba de Vida Facial (liveness.js)</strong>
+              <span class="text-slate-300 text-xs">Captura fotográfica con verificación en vivo anti-suplantación.</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Backend en Google Apps Script</strong>
+              <span class="text-slate-300 text-xs">Registro centralizado, ligero y de bajo costo operativo.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between">
+          <span>Sistemas de Información Computarizados</span>
+          <span>Pago único</span>
+        </div>
+      </section>
+
+      <!-- Panel 2: Operación y Auditoría -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-md mb-4">
+            Operación Diaria
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Turnos, Marcajes y Cierre</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Centraliza la jornada laboral con reglas claras para RR. HH. y supervisión administrativa.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-bold">✓</span>
+              <span><strong>Gestión de turnos y días laborables:</strong> horarios rotativos, tolerancias y cobertura multi-sede.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-bold">✓</span>
+              <span><strong>Cierre administrativo auditado:</strong> consolidación de períodos con trazabilidad de cambios.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-bold">✓</span>
+              <span><strong>Reportes filtrables:</strong> exportación inmediata a CSV e impresión limpia para nómina.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-bold">✓</span>
+              <span><strong>Arquitectura portable:</strong> sin dependencias de hardware propietario ni cuotas mensuales obligatorias.</span>
+            </li>
+          </ul>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Flujo de Marcaje</h3>
+            <ol class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside">
+              <li>Apertura de PWA desde móvil o tablet.</li>
+              <li>Verificación GPS dentro de la geocerca Leaflet.</li>
+              <li>Captura con validación de vida facial.</li>
+              <li>Sincronización vía Google Apps Script.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500">
+          Ideal para: clínicas, comercios, logística, construcción y operación remota.
+        </div>
+      </section>
+
+      <!-- Panel 3: Implementación y Contacto -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-indigo-100 text-indigo-800 rounded-md mb-4">
+            Implementación
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Respaldo Técnico y Suite</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Desarrollado por <strong>Antonio José Itriago Castillo</strong> (T.S.U. en Informática, +20 años de experiencia en análisis, diseño e implantación de sistemas).
+          </p>
+
+          <div class="space-y-3 mb-6">
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100">
+              <div class="text-xs font-bold text-blue-900 uppercase">Integración con Ecosistema</div>
+              <p class="text-xs text-blue-800 mt-1">
+                Compatible con flujos operativos junto a CUREM, DENTEM, RESTEM, MOVEM, ESCOLAM y CITEM.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-900 uppercase">Modalidad de Entrega</div>
+              <p class="text-xs text-slate-600 mt-1">
+                Configuración de geocercas, capacitación al personal y soporte local o remoto en Venezuela.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+            <p class="font-bold text-slate-900">Contacto Directo</p>
+            <p class="text-slate-600">📍 Barcelona, Anzoátegui, Venezuela</p>
+            <p class="text-slate-600">📞 0412-2525407 · 💬 +58 412 2525407</p>
+            <p class="text-slate-600 break-all">✉️ antoniojitriagoc@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+          <a href="../index.html" class="text-blue-600 font-semibold hover:underline">← Volver al Portafolio</a>
+          <span class="text-slate-400">ASISTEM v1.0</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    function setView(mode) {
+      const container = document.getElementById('triptych-container');
+      const btnT = document.getElementById('btn-triptych');
+      const btnP = document.getElementById('btn-panels');
+      if (mode === 'panels') {
+        container.classList.remove('lg:grid-cols-3');
+        container.classList.add('grid-cols-1');
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white';
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700';
+      } else {
+        container.classList.add('lg:grid-cols-3');
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white';
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700';
+      }
+    }
+  </script>
+</body>
+</html>
