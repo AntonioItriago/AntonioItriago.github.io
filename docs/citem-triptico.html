@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITEM — Tríptico / Folleto Web | Antonio Itriago</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .triptych-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+      .panel { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  <!-- Barra superior -->
+  <header class="no-print sticky top-0 z-40 bg-teal-950 text-white border-b border-teal-900">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="font-extrabold tracking-tight text-lg">CITEM</span>
+        <span class="text-teal-300 text-sm ml-2">Centro Inteligente de Citas por WhatsApp · Folleto Tríptico</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setView('triptych')" id="btn-triptych" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white">Vista Tríptico</button>
+        <button onclick="setView('panels')" id="btn-panels" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-900 text-teal-100 hover:bg-teal-800">Paneles Apilados</button>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Tríptico de 3 paneles -->
+    <div id="triptych-container" class="triptych-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Panel 1: Portada -->
+      <section class="panel bg-slate-900 text-white rounded-2xl p-7 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-400/30 rounded-full mb-5">
+            WhatsApp Bot · OCR · Portable
+          </span>
+          <h1 class="text-4xl font-extrabold tracking-tight mb-2">CITEM</h1>
+          <p class="text-teal-200 font-medium text-lg mb-5">
+            Agendamiento Automatizado de Citas 24/7 por WhatsApp
+          </p>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Sistema portable que automatiza la recepción, registro de pacientes y confirmación de citas directamente en WhatsApp, con panel administrativo web y sin dependencias de la nube.
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Bot WhatsApp (whatsapp-web.js)</strong>
+              <span class="text-slate-300 text-xs">Atención automática 24/7 con sesión persistente (LocalAuth) y reconexión.</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Lectura OCR de Cédula / RIF / Pasaporte</strong>
+              <span class="text-slate-300 text-xs">Reconocimiento óptico (Tesseract.js) desde foto para registro instantáneo.</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Recordatorios Automáticos</strong>
+              <span class="text-slate-300 text-xs">Aviso automático por WhatsApp a pacientes con citas programadas para el día siguiente.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between">
+          <span>Sistemas de Información Computarizados</span>
+          <span>Pago único</span>
+        </div>
+      </section>
+
+      <!-- Panel 2: Flujo de Atención y Panel Admin -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-teal-100 text-teal-800 rounded-md mb-4">
+            Operación Diaria
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Agenda Inteligente y Control Total</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Reduce la carga en recepción dejando que el paciente agende, consulte y confirme su cita en pocos mensajes.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-bold">✓</span>
+              <span><strong>Panel web administrativo:</strong> gestión completa (crear, editar y eliminar) de especialistas, pacientes y citas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-bold">✓</span>
+              <span><strong>Consulta rápida de citas:</strong> el paciente escribe <em>"mi cita"</em> o <em>"mis citas"</em> y consulta por cédula.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-bold">✓</span>
+              <span><strong>Comprobante con identidad visual:</strong> envío automático de resumen de cita junto al logotipo del centro.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-bold">✓</span>
+              <span><strong>100% portable y local:</strong> servidor Node.js / Express con persistencia JSON y soporte para Chrome Portable.</span>
+            </li>
+          </ul>
+
+          <div class="bg-teal-50/70 border border-teal-100 rounded-xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">Flujo del Paciente</h3>
+            <ol class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside">
+              <li>Escribe <strong>"cita"</strong> o <strong>"agendar"</strong> por WhatsApp.</li>
+              <li>Selecciona especialista, fecha disponible y hora.</li>
+              <li>Ingresa su cédula o envía <strong>foto del documento</strong> (OCR).</li>
+              <li>Confirma con <strong>"si"</strong> y recibe su comprobante.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500">
+          Ideal para: consultorios médicos, clínicas odontológicas, centros de estética y servicios profesionales.
+        </div>
+      </section>
+
+      <!-- Panel 3: Arquitectura y Contacto -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-md mb-4">
+            Implementación
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Respaldo Técnico y Suite</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Desarrollado por <strong>Antonio José Itriago Castillo</strong> (T.S.U. en Informática, +20 años de experiencia en análisis, diseño e implementación de sistemas).
+          </p>
+
+          <div class="space-y-3 mb-6">
+            <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-100">
+              <div class="text-xs font-bold text-teal-900 uppercase">Stack Técnico</div>
+              <p class="text-xs text-teal-800 mt-1">
+                Node.js, Express, whatsapp-web.js, Tesseract.js (OCR), LocalAuth, Chrome Portable y almacenamiento JSON local.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-900 uppercase">Integración con la Suite</div>
+              <p class="text-xs text-slate-600 mt-1">
+                Se complementa de forma natural con <strong>CUREM</strong> (salud), <strong>DENTEM</strong> (odontología), <strong>LUREM</strong> (legal) y <strong>ASISTEM</strong> (asistencia).
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+            <p class="font-bold text-slate-900">Contacto Directo</p>
+            <p class="text-slate-600">📍 Barcelona, Anzoátegui, Venezuela</p>
+            <p class="text-slate-600">📞 0412-2525407 · 💬 +58 412 2525407</p>
+            <p class="text-slate-600 break-all">✉️ antoniojitriagoc@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+          <a href="../index.html" class="text-teal-700 font-semibold hover:underline">← Volver al Portafolio</a>
+          <span class="text-slate-400">CITEM</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    function setView(mode) {
+      const container = document.getElementById('triptych-container');
+      const btnT = document.getElementById('btn-triptych');
+      const btnP = document.getElementById('btn-panels');
+      if (mode === 'panels') {
+        container.classList.remove('lg:grid-cols-3');
+        container.classList.add('grid-cols-1');
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white';
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-900 text-teal-100 hover:bg-teal-800';
+      } else {
+        container.classList.add('lg:grid-cols-3');
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-600 text-white';
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-900 text-teal-100 hover:bg-teal-800';
+      }
+    }
+  </script>
+</body>
+</html>

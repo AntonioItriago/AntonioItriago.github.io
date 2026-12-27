@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DENTEM — Gestión para Clínicas Odontológicas</title>
+<style>
+:root{--azul:#1E90FF;--osc:#0d3b66;--gris:#7d8a94;--fondo:#F4F7F6;--suave:#eaf4ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0d3b66 0%,#1E90FF 100%);color:#2c353c;overflow:hidden;}
+#barra{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(13,59,102,.96);backdrop-filter:blur(8px);color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;box-shadow:0 2px 10px rgba(0,0,0,.3);}
+#barra .izq{display:flex;align-items:center;gap:14px;}
+#barra .marca{font-weight:700;letter-spacing:1px;}
+#barra .volver{color:#bae6fd;text-decoration:none;font-size:.84rem;font-weight:600;padding:4px 10px;border:1px solid rgba(186,230,253,.35);border-radius:6px;}
+#barra .volver:hover{background:rgba(255,255,255,.12);}
+#barra .paginador{display:flex;gap:8px;align-items:center;}
+#barra button{background:var(--azul);border:0;color:#fff;border-radius:6px;padding:6px 13px;font-weight:700;cursor:pointer;transition:transform .15s;}
+#barra button.btn-pdf{background:#16a34a;}
+#barra button:hover{transform:scale(1.04);}
+#barra button:disabled{background:#4a5a6a;cursor:not-allowed;transform:none;}
+#contador{min-width:56px;text-align:center;font-weight:600;}
+#escenario{min-height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;padding:70px 20px 20px;}
+.pagina{display:none;width:min(900px,92vw);height:min(640px,calc(100vh - 104px));background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:34px 46px;position:relative;animation:entrada .35s ease;overflow-y:auto;}
+.pagina.activa{display:flex;flex-direction:column;}
+@keyframes entrada{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:translateX(0);}}
+h1{color:var(--azul);font-size:2.3rem;letter-spacing:2px;margin-bottom:8px;}
+h2{color:var(--osc);font-size:1.5rem;border-left:5px solid var(--azul);padding-left:12px;margin:0 0 16px;}
+h3{color:var(--azul);font-size:1.05rem;margin:14px 0 8px;}
+p,li{font-size:.96rem;line-height:1.52;color:#2c353c;}
+ul{list-style:none;}
+ul li{padding-left:24px;position:relative;margin-bottom:7px;}
+ul li::before{content:"✔";position:absolute;left:0;color:var(--azul);font-weight:bold;}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;}
+.cols-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.caja{background:var(--fondo);border-radius:10px;padding:16px;}
+.chip{display:inline-block;background:var(--suave);color:var(--osc);border:1px solid #bcd9f7;border-radius:20px;padding:4px 12px;font-size:.8rem;margin:2px 4px 4px 0;font-weight:600;}
+.btn-pres{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 24px;border-radius:30px;background:linear-gradient(135deg,#ff7a00,#ffb347);color:#fff;font-weight:800;font-size:.96rem;text-decoration:none;box-shadow:0 6px 18px rgba(255,122,0,.35);transition:all .2s;}
+.btn-pres:hover{transform:translateY(-2px);}
+.botones-contacto{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.btn-contacto{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:30px;font-weight:700;text-decoration:none;color:#fff;font-size:.92rem;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.btn-contacto:hover{transform:translateY(-2px);}
+.btn-wa{background:#25D366;}
+.btn-mail{background:var(--azul);}
+.btn-tel{background:var(--osc);}
+.portada{background:linear-gradient(160deg,#fff 50%,var(--suave));justify-content:center;align-items:center;text-align:center;}
+.diente-gigante{width:104px;height:104px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-size:3.2rem;margin:0 auto 14px;box-shadow:0 10px 30px rgba(30,144,255,.35);animation:flota 3s ease-in-out infinite;}
+@keyframes flota{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.eslogan{font-size:1.02rem;color:var(--gris);font-style:italic;margin:10px 0;}
+.autor{margin-top:18px;font-size:.88rem;color:var(--osc);padding-top:12px;border-top:1px solid #d7dce0;}
+.contra{background:linear-gradient(135deg,var(--osc),#1268b3);color:#fff;}
+.contra h1,.contra h2,.contra h3{color:#fff;border-color:#5ab0ff;}
+.contra p,.contra li{color:#eaf2f8;}
+.contra ul li::before{color:#5ab0ff;}
+.contra .btn-contacto{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);}
+.contra .btn-contacto:hover{background:rgba(255,255,255,.25);}
+.nav-fondo{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--gris);}
+.contra .nav-fondo{color:#cfe6ff;}
+.indicador{display:flex;gap:6px;}
+.punto{width:10px;height:10px;border-radius:50%;background:#d7dce0;cursor:pointer;transition:all .2s;}
+.punto.activo{background:var(--azul);transform:scale(1.25);}
+@media(max-width:760px){
+  body{overflow:auto;}
+  .pagina{height:auto;min-height:520px;padding:22px;}
+  h1{font-size:1.8rem;}h2{font-size:1.25rem;}
+  .cols,.cols-3{grid-template-columns:1fr;}
+  .diente-gigante{width:80px;height:80px;font-size:2.6rem;}
+}
+@media print{
+  body{background:#fff;overflow:visible;}
+  #barra,.nav-fondo,.btn-pres,.botones-contacto{display:none !important;}
+  #escenario{display:block;padding:0;height:auto;width:auto;}
+  .pagina{display:flex !important;width:100%;height:auto;box-shadow:none;border-radius:0;page-break-after:always;padding:24px;}
+}
+</style>
+</head>
+<body>
+<div id="barra">
+  <div class="izq">
+    <a class="volver" href="../index.html">← Portafolio</a>
+    <div class="marca">🦷 DENTEM · Tríptico Digital</div>
+  </div>
+  <div class="paginador">
+    <button id="btnAnt" onclick="cambiar(-1)" aria-label="Página anterior">◀ Anterior</button>
+    <span id="contador">1 / 6</span>
+    <button id="btnSig" onclick="cambiar(1)" aria-label="Página siguiente">Siguiente ▶</button>
+    <button class="btn-pdf" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</div>
+
+<div id="escenario">
+  <!-- PÁGINA 1: PORTADA -->
+  <section class="pagina portada activa">
+    <div class="diente-gigante">🦷</div>
+    <h1>DENTEM</h1>
+    <p style="font-size:1.15rem;font-weight:700;color:var(--osc);">Gestión integral para tu clínica odontológica</p>
+    <p class="eslogan">"Clínica organizada, paciente informado, día bajo control."</p>
+    <div style="margin-top:10px;">
+      <span class="chip">📅 Citas</span><span class="chip">🦷 Odontograma</span><span class="chip">🎙️ Voz</span><span class="chip">🤖 WhatsApp</span><span class="chip">🖨️ Documentos</span>
+    </div>
+    <a class="btn-pres" href="presentacion.html" target="_blank" rel="noopener noreferrer">📽️ VER PRESENTACIÓN COMPLETA</a>
+    <p class="autor">Un producto de <strong>Antonio Itriago</strong> · Barcelona, Anzoátegui · Venezuela</p>
+    <div class="nav-fondo"><span>Portada</span><div class="indicador"></div></div>
+  </section>
+
+  <!-- PÁGINA 2: SOLUCIÓN -->
+  <section class="pagina">
+    <h2>Un solo sistema, tres roles</h2>
+    <p style="margin-bottom:14px;">DENTEM reemplaza la agenda en papel, el Excel disperso y el teléfono saturado por <strong>una única plataforma</strong> que conecta recepción, consultorio y administración.</p>
+    <div class="cols-3">
+      <div class="caja"><h3>🗂️ Recepción</h3><p>Agenda diaria, pacientes, llegadas y confirmaciones.</p></div>
+      <div class="caja"><h3>🦷 Especialista</h3><p>Consulta, odontograma, dictado por voz y documentos.</p></div>
+      <div class="caja"><h3>🛡️ Admin</h3><p>Personal, configuración general y auditoría.</p></div>
+    </div>
+    <h3>🤖 Plus: Recepcionista virtual en WhatsApp</h3>
+    <p>Tus pacientes agendan solos desde el chat, reciben comprobante 🎫 y un recordatorio ⏰ el día anterior. Menos inasistencias, agenda más llena.</p>
+    <div class="nav-fondo"><span>Arquitectura</span><div class="indicador"></div></div>
+  </section>
+
+  <!-- PÁGINA 3: RECEPCIÓN + BOT -->
+  <section class="pagina">
+    <h2>📅 Agenda sin conflictos · 🤖 Bot 24/7</h2>
+    <div class="cols">
+      <div class="caja"><h3>Recepción</h3><ul><li>Citas por especialista respetando sus días y horas reales.</li><li><strong>Cero dobles reservas:</strong> el horario ocupado se bloquea solo.</li><li>Ficha completa del paciente.</li><li>Botón <strong>"Llegó"</strong> y listado del día en pantalla.</li></ul></div>
+      <div class="caja"><h3>Bot de WhatsApp</h3><ul><li>El paciente escribe <em>cita</em> y agenda solo.</li><li>Solo ofrece horas libres y envía <strong>comprobante</strong>.</li><li><strong>Recordatorio automático</strong> el día anterior.</li><li>Comando <strong>"mi cita"</strong> desde el teléfono.</li></ul></div>
+    </div>
+    <div class="nav-fondo"><span>Recepción y Bot</span><div class="indicador"></div></div>
+  </section>
+
+  <!-- PÁGINA 4: ODONTOGRAMA Y VOZ -->
+  <section class="pagina">
+    <h2>🦷 Odontograma digital · 🎙️ Dictado por voz</h2>
+    <div class="cols">
+      <div class="caja"><h3>Odontograma interactivo</h3><ul><li>8 estados clínicos por cara + diente ausente.</li><li>Observaciones libres por pieza dental.</li><li>Se guarda solo y se recarga en la próxima consulta.</li><li>Historial de odontogramas por fecha.</li><li>Radiografías adjuntas en la historia.</li></ul></div>
+      <div class="caja"><h3>Dictado por voz</h3><ul><li>"<em>18 oclusal caries</em>" → marcado al instante.</li><li>Confirmación hablada ("<em>18 OK</em>") sin mirar la pantalla.</li><li>Guía visual arrastrable con caras y condiciones.</li><li>Bienvenida y anuncio de llegada de pacientes por voz.</li></ul></div>
+    </div>
+    <div class="nav-fondo"><span>Consulta clínica</span><div class="indicador"></div></div>
+  </section>
+
+  <!-- PÁGINA 5: DOCUMENTOS Y ADMIN -->
+  <section class="pagina">
+    <h2>🖨️ Documentos · 🛡️ Administración</h2>
+    <div class="cols">
+      <div class="caja"><h3>Documentos con membrete</h3><span class="chip">Informe</span><span class="chip">Récipe</span><span class="chip">Reposo</span><span class="chip">Referencia</span><span class="chip">Presupuesto</span><ul style="margin-top:10px;"><li>Impresión con logo, nombre y colegiado.</li><li>Reimpresión de consultas pasadas en un clic.</li><li>Reposo con fecha de fin calculada automáticamente.</li></ul></div>
+      <div class="caja"><h3>Panel administrativo</h3><ul><li>Personal con horarios reales por día.</li><li>Especialidades, vademécum y diagnósticos configurables.</li><li>Auditoría de accesos y acciones.</li><li>Red local <strong>sin IPs fijas</strong> (por nombre de equipo).</li><li>Datos en tu máquina: siempre son tuyos.</li></ul></div>
+    </div>
+    <div class="nav-fondo"><span>Documentos y Admin</span><div class="indicador"></div></div>
+  </section>
+
+  <!-- PÁGINA 6: CONTACTO -->
+  <section class="pagina contra">
+    <h1>📞 Hablemos</h1>
+    <h2 style="border-color:#5ab0ff;">Agenda una demostración gratuita</h2>
+    <p style="font-size:1.02rem;margin-bottom:10px;">Te muestro DENTEM funcionando con los datos reales de tu clínica. Sin compromiso, sin costo inicial.</p>
+    <div class="botones-contacto">
+      <a class="btn-contacto btn-wa" href="https://wa.me/584122525407?text=Hola%20Antonio,%20quiero%20informaci%C3%B3n%20sobre%20DENTEM" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      <a class="btn-contacto btn-mail" href="mailto:antoniojitriagoc@gmail.com?subject=Informaci%C3%B3n%20sobre%20DENTEM&body=Hola%20Antonio,%20me%20interesa%20conocer%20DENTEM%20para%20mi%20cl%C3%ADnica." target="_blank" rel="noopener noreferrer">✉️ Correo</a>
+      <a class="btn-contacto btn-tel" href="tel:+584122525407">📱 Llamar</a>
+    </div>
+    <a class="btn-pres" href="presentacion.html" target="_blank" rel="noopener noreferrer">📽️ VER PRESENTACIÓN COMPLETA</a>
+    <div class="cols" style="margin-top:16px;">
+      <div><h3>👤 Contacto</h3><p><strong>Antonio Itriago</strong></p><p>📱 +58 412-2525407</p><p>✉️ antoniojitriagoc@gmail.com</p><p>📍 Barcelona, Anzoátegui · Venezuela</p></div>
+      <div><h3>✅ Incluye</h3><ul><li>Instalación en tu equipo.</li><li>Configuración de personal y horarios.</li><li>Vinculación del bot de WhatsApp.</li><li>Acompañamiento las primeras semanas.</li></ul></div>
+    </div>
+    <p style="margin-top:12px;text-align:center;font-style:italic;opacity:.85;">DENTEM — tecnología al servicio de tu sonrisa 🦷</p>
+    <div class="nav-fondo"><span>Contacto</span><div class="indicador"></div></div>
+  </section>
+</div>
+
+<script>
+const paginas = Array.from(document.querySelectorAll('.pagina'));
+let i = 0;
+
+document.querySelectorAll('.indicador').forEach((contenedor) => {
+  paginas.forEach((_, idx) => {
+    const dot = document.createElement('span');
+    dot.className = 'punto';
+    dot.onclick = () => irA(idx);
+    contenedor.appendChild(dot);
+  });
+});
+
+function mostrar(n){
+  i = Math.max(0, Math.min(paginas.length - 1, n));
+  paginas.forEach((p, k) => p.classList.toggle('activa', k === i));
+  document.querySelectorAll('.indicador').forEach((contenedor) => {
+    Array.from(contenedor.children).forEach((dot, k) => dot.classList.toggle('activo', k === i));
+  });
+  document.getElementById('contador').textContent = `${i + 1} / ${paginas.length}`;
+  document.getElementById('btnAnt').disabled = i === 0;
+  document.getElementById('btnSig').disabled = i === paginas.length - 1;
+}
+function cambiar(d){ mostrar(i + d); }
+function irA(n){ mostrar(n); }
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight') cambiar(1);
+  if(e.key === 'ArrowLeft') cambiar(-1);
+  if(e.key === 'Home') irA(0);
+  if(e.key === 'End') irA(paginas.length - 1);
+});
+mostrar(0);
+</script>
+</body>
+</html>

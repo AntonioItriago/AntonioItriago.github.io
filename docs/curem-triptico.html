@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUREM - Tríptico Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .triptico-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+        .pagina {
+            display: none;
+            padding: 50px;
+            animation: fadeIn 0.5s;
+            min-height: 700px;
+        }
+        .pagina.activa {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .header-principal {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header-principal h1 {
+            color: #0EA5E9;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .header-principal p {
+            color: #64748B;
+            font-size: 1.3em;
+        }
+        .contenido {
+            line-height: 1.8;
+            color: #334155;
+        }
+        .contenido h2 {
+            color: #0EA5E9;
+            margin: 25px 0 15px 0;
+            font-size: 1.8em;
+        }
+        .contenido ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .contenido li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            font-size: 1.1em;
+        }
+        .contenido li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10B981;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        .icono-grande {
+            font-size: 5em;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .destacado {
+            background: linear-gradient(135deg, #0EA5E9 0%, #64748B 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .destacado h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        .navegacion {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        .btn-nav {
+            background: #0EA5E9;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-nav:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .btn-nav:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .indicador-paginas {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #0EA5E9;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .caracteristica-box {
+            background: #F4F7F6;
+            border-left: 5px solid #0EA5E9;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        .caracteristica-box h3 {
+            color: #0EA5E9;
+            margin-bottom: 10px;
+        }
+        @media print {
+            .navegacion, .indicador-paginas {
+                display: none;
+            }
+            .pagina {
+                display: block !important;
+                page-break-after: always;
+                min-height: auto;
+            }
+        }
+        @media (max-width: 768px) {
+            .pagina { padding: 30px; }
+            .header-principal h1 { font-size: 2em; }
+            .contenido h2 { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="triptico-container">
+        <!-- PÁGINA 1: PORTADA -->
+        <div class="pagina activa" id="pagina1">
+            <div class="header-principal">
+                <div style="font-size: 6em; margin-bottom: 20px;"></div>
+                <h1>CUREM</h1>
+                <p>Centro de Gestión Médica Inteligente</p>
+            </div>
+            <div class="icono-grande">📱💻‍⚕️</div>
+            <div class="destacado">
+                <h3>"Tu consulta médica a un WhatsApp de distancia"</h3>
+                <p style="font-size: 1.2em; margin-top: 15px;">
+                    Digitaliza tu consultorio con agendamiento automático,<br>
+                    historial clínico digital y gestión inteligente
+                </p>
+            </div>
+            <div class="contenido" style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 1.2em; color: #64748B;">
+                    <strong>Desarrollado por:</strong> Antonio Itriago<br>
+                    📧 antoniojitriagoc@gmail.com<br>
+                    📱 +58 412-2525407
+                </p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: PROBLEMA Y SOLUCIÓN -->
+        <div class="pagina" id="pagina2">
+            <div class="header-principal">
+                <h1>🚨 El Problema</h1>
+            </div>
+            <div class="contenido">
+                <div class="caracteristica-box" style="border-left-color: #ef4444;">
+                    <h3>❌ Desafíos Actuales</h3>
+                    <ul>
+                        <li>Pérdida de tiempo en llamadas telefónicas</li>
+                        <li>Pacientes que olvidan sus citas</li>
+                        <li>Historiales clínicos en papel</li>
+                        <li>Dificultad para agendar fuera de horario</li>
+                        <li>Procesos manuales propensos a errores</li>
+                        <li>Falta de seguimiento del paciente</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="destacado" style="margin-top: 30px;">
+                <h3>✅ Nuestra Solución</h3>
+                <p style="font-size: 1.2em;">
+                    CUREM automatiza todo el proceso de gestión médica<br>
+                    desde el agendamiento hasta el seguimiento del paciente
+                </p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: WHATSAPP BOT -->
+        <div class="pagina" id="pagina3">
+            <div class="header-principal">
+                <h1>📱 WhatsApp Bot</h1>
+                <p>Agendamiento 24/7 Automatizado</p>
+            </div>
+            <div class="contenido">
+                <div class="caracteristica-box">
+                    <h3>🤖 Funciones Principales</h3>
+                    <ul>
+                        <li>Agenda citas escribiendo "CITA"</li>
+                        <li>Confirmaciones instantáneas</li>
+                        <li>Recordatorios automáticos 24h antes</li>
+                        <li>Consulta de citas previas</li>
+                        <li>Proceso guiado paso a paso</li>
+                        <li>Sin costos de SMS</li>
+                    </ul>
+                </div>
+                <div class="destacado">
+                    <h3>"Escribe CITA y agenda en segundos"</h3>
+                    <p>Disponibilidad total - Sin llamadas ni esperas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: GESTIÓN INTEGRAL -->
+        <div class="pagina" id="pagina4">
+            <div class="header-principal">
+                <h1>💻 Gestión Integral</h1>
+                <p>Todo en una sola plataforma</p>
+            </div>
+            <div class="contenido">
+                <div class="caracteristica-box">
+                    <h3>📋 Historial Clínico Digital</h3>
+                    <ul>
+                        <li>Antecedentes personales y familiares</li>
+                        <li>Consultas previas completas</li>
+                        <li>Tratamientos y medicamentos</li>
+                        <li>Acceso rápido desde cualquier dispositivo</li>
+                    </ul>
+                </div>
+                <div class="caracteristica-box">
+                    <h3>📄 Documentos Automáticos</h3>
+                    <ul>
+                        <li>Informes médicos</li>
+                        <li>Recetas digitales</li>
+                        <li>Referencias especializadas</li>
+                        <li>Constancias de reposo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 5: BENEFICIOS -->
+        <div class="pagina" id="pagina5">
+            <div class="header-principal">
+                <h1>‍⚕️ Beneficios</h1>
+                <p>Para médicos y pacientes</p>
+            </div>
+            <div class="contenido">
+                <div class="caracteristica-box">
+                    <h3>⚡ Para el Médico</h3>
+                    <ul>
+                        <li>Sin interrupciones telefónicas</li>
+                        <li>Agenda siempre organizada</li>
+                        <li>Información del paciente al instante</li>
+                        <li>Notificaciones en tiempo real</li>
+                        <li>Menor carga administrativa</li>
+                    </ul>
+                </div>
+                <div class="caracteristica-box">
+                    <h3>😊 Para el Paciente</h3>
+                    <ul>
+                        <li>Sin llamadas ni esperas</li>
+                        <li>Disponible 24/7</li>
+                        <li>Sin olvidos de citas</li>
+                        <li>Historial accesible</li>
+                        <li>Recetas digitales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 6: CONTACTO -->
+        <div class="pagina" id="pagina6">
+            <div class="header-principal">
+                <h1> Contacto</h1>
+                <p>Comienza a transformar tu consultorio hoy</p>
+            </div>
+            <div class="icono-grande">🚀</div>
+            <div class="contenido" style="text-align: center;">
+                <div class="destacado">
+                    <h3>Antonio Itriago</h3>
+                    <p style="font-size: 1.2em; margin: 20px 0;">
+                        Desarrollador CUREM
+                    </p>
+                </div>
+                <div style="margin: 40px 0; font-size: 1.2em; line-height: 2;">
+                    <p>📧 <a href="mailto:antoniojitriagoc@gmail.com" style="color: #0EA5E9; text-decoration: none;">antoniojitriagoc@gmail.com</a></p>
+                    <p>📱 <a href="tel:+584122525407" style="color: #0EA5E9; text-decoration: none;">+58 412-2525407</a></p>
+                    <p>💬 <a href="https://wa.me/584122525407" target="_blank" style="color: #25D366; text-decoration: none; font-weight: bold;">WhatsApp Directo</a></p>
+                </div>
+                <div class="destacado" style="margin-top: 40px;">
+                    <p style="font-size: 1.3em; font-style: italic;">
+                        "Transformando la gestión médica<br>en Venezuela, un WhatsApp a la vez"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INDICADOR DE PÁGINAS -->
+    <div class="indicador-paginas">
+        <span id="paginaActual">1</span> / 6
+    </div>
+
+    <!-- BOTONES DE NAVEGACIÓN -->
+    <div class="navegacion">
+        <button class="btn-nav" id="btnAnterior" onclick="cambiarPagina(-1)">◀ Anterior</button>
+        <button class="btn-nav" id="btnSiguiente" onclick="cambiarPagina(1)">Siguiente ▶</button>
+    </div>
+
+    <script>
+        let paginaActual = 1;
+        const totalPaginas = 6;
+
+        function cambiarPagina(direccion) {
+            const nuevaPagina = paginaActual + direccion;
+            if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+                // Ocultar página actual
+                document.getElementById(`pagina${paginaActual}`).classList.remove('activa');
+                
+                // Mostrar nueva página
+                paginaActual = nuevaPagina;
+                document.getElementById(`pagina${paginaActual}`).classList.add('activa');
+                
+                // Actualizar indicador
+                document.getElementById('paginaActual').textContent = paginaActual;
+                
+                // Actualizar botones
+                document.getElementById('btnAnterior').disabled = paginaActual === 1;
+                document.getElementById('btnSiguiente').disabled = paginaActual === totalPaginas;
+                
+                // Scroll al inicio
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') cambiarPagina(1);
+            if (e.key === 'ArrowLeft') cambiarPagina(-1);
+        });
+
+        // Inicializar botones
+        document.getElementById('btnAnterior').disabled = true;
+
+        // Soporte táctil para móviles
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) cambiarPagina(1);
+            if (touchEndX > touchStartX + 50) cambiarPagina(-1);
+        });
+    </script>
+</body>
+</html>

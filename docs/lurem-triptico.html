@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUREM — Tríptico / Folleto Web | Antonio Itriago</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; }
+    .triptych-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+    .panel { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+  }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  <header class="no-print sticky top-0 z-40 bg-amber-950 text-white border-b border-amber-900">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-900 text-amber-100 hover:bg-amber-800">← Portafolio</a>
+        <span class="font-extrabold tracking-tight text-lg">LUREM</span>
+        <span class="text-amber-300 text-sm">Gestión Jurídica y Operativa · Folleto Tríptico</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setView('triptych')" id="btn-triptych" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 text-white">Vista Tríptico</button>
+        <button onclick="setView('panels')" id="btn-panels" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-900 text-amber-100 hover:bg-amber-800">Paneles Apilados</button>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div id="triptych-container" class="triptych-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Panel 1: Portada -->
+      <section class="panel bg-slate-900 text-white rounded-2xl p-7 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full mb-5">
+            Suite Jurídica · Local · Auditable
+          </span>
+          <h1 class="text-4xl font-extrabold tracking-tight mb-2">LUREM</h1>
+          <p class="text-amber-200 font-medium text-lg mb-5">
+            Organización de Consultas, Agenda y Trazabilidad
+          </p>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Solución de escritorio/servidor local diseñada para centralizar clientes, citas, registro de consultas y auditoría operativa bajo control directo del despacho.
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Bitácora de Auditoría</strong>
+              <span class="text-slate-300 text-xs">Seguimiento estructurado de actividad en formato tabular (TSV).</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Registro de Consultas y Citas</strong>
+              <span class="text-slate-300 text-xs">Historial de atenciones y configuración de agenda dedicada.</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <strong class="text-white block">Licenciamiento y Respaldo</strong>
+              <span class="text-slate-300 text-xs">Validación de licencia local y copias de respaldo de clientes.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between">
+          <span>Sistemas de Información Computarizados</span>
+          <span>Datos locales</span>
+        </div>
+      </section>
+
+      <!-- Panel 2: Operación y Estructura -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-900 rounded-md mb-4">
+            Operación Diaria
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Control y Persistencia sin Nube Obligatoria</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Mantiene la información de atención y clientes accesible en el entorno del despacho, reduciendo pérdidas por dispersión de archivos.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-bold">✓</span>
+              <span><strong>Directorio de clientes:</strong> registro principal con respaldo automático de seguridad.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-bold">✓</span>
+              <span><strong>Estado persistente:</strong> consolidación de datos operativos para continuidad entre sesiones.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-bold">✓</span>
+              <span><strong>Agenda configurable:</strong> parámetros de citas centralizados para el equipo.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-bold">✓</span>
+              <span><strong>Identidad institucional:</strong> soporte para cabecera/fondo personalizado del despacho.</span>
+            </li>
+          </ul>
+
+          <div class="bg-amber-50/80 border border-amber-100 rounded-xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Alcance por Confirmar</h3>
+            <p class="text-xs text-slate-700">
+              Si tu edición actual incluye módulos específicos de expedientes, audiencias, plazos procesales o facturación, se pueden sumar en una segunda pasada.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500">
+          Ideal para: abogados independientes, bufetes pequeños y asesorías con atención programada.
+        </div>
+      </section>
+
+      <!-- Panel 3: Arquitectura y Contacto -->
+      <section class="panel bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-bold bg-slate-200 text-slate-800 rounded-md mb-4">
+            Implementación
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Respaldo Técnico y Suite</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Desarrollado por <strong>Antonio José Itriago Castillo</strong> (T.S.U. en Informática · Análisis, diseño e implementación de sistemas).
+          </p>
+
+          <div class="space-y-3 mb-6">
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
+              <div class="text-xs font-bold text-amber-950 uppercase">Base Técnica</div>
+              <p class="text-xs text-amber-900 mt-1">
+                Servicio Node.js (<code>server.cjs</code>), archivos JSON/TSV locales y control de licencia.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-900 uppercase">Ecosistema</div>
+              <p class="text-xs text-slate-600 mt-1">
+                Parte de la suite junto a <strong>ASISTEM</strong>, <strong>CITEM</strong>, <strong>DENTEM</strong> y <strong>CUREM</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+            <p class="font-bold text-slate-900">Contacto Directo</p>
+            <p class="text-slate-600">📍 Barcelona, Anzoátegui, Venezuela</p>
+            <p class="text-slate-600">📞 0412-2525407 · 💬 +58 412 2525407</p>
+            <p class="text-slate-600 break-all">✉️ antoniojitriagoc@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+          <a href="../index.html" class="text-amber-800 font-semibold hover:underline">← Volver al Portafolio</a>
+          <span class="text-slate-400">LUREM</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    function setView(mode) {
+      const container = document.getElementById('triptych-container');
+      const btnT = document.getElementById('btn-triptych');
+      const btnP = document.getElementById('btn-panels');
+      if (mode === 'panels') {
+        container.classList.remove('lg:grid-cols-3');
+        container.classList.add('grid-cols-1');
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 text-white';
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-900 text-amber-100 hover:bg-amber-800';
+      } else {
+        container.classList.add('lg:grid-cols-3');
+        btnT.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 text-white';
+        btnP.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-900 text-amber-100 hover:bg-amber-800';
+      }
+    }
+  </script>
+</body>
+</html>
