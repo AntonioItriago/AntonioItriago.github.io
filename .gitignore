@@ -1,0 +1,21 @@
+# Scripts locales de despliegue
+*.bat
+*.cmd
+*.ps1
+
+# Accesos directos de Windows
+*.lnk
+*.url
+
+# Archivos ocultos y miniaturas de Windows
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Carpetas de configuración de editores (opcional)
+.vscode/
+.idea/
+
+# Copias de seguridad temporales
+*.bak
+*.tmp
