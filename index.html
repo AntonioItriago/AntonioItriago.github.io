@@ -24,7 +24,6 @@
 </head>
 <body class="office-bg min-h-screen text-slate-100 antialiased">
 
-  <!-- Barra superior tipo escritorio de oficina -->
   <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -39,7 +38,6 @@
       </div>
     </div>
 
-    <!-- Pestañas del Resumen Curricular -->
     <nav aria-label="Secciones del resumen curricular" class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto">
       <button data-tab="recepcion" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap">1. Recepción (Oficina)</button>
       <button data-tab="perfil" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">2. Perfil y ENTJ-A</button>
@@ -51,17 +49,15 @@
 
   <main class="max-w-6xl mx-auto px-4 py-8">
 
-    <!-- PESTAÑA 1: RECEPCIÓN CON OFICINA DE VARIAS COMPUTADORAS -->
     <section id="tab-recepcion" class="tab-panel active bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <!-- Retrato principal -->
         <div class="lg:col-span-4 flex flex-col items-center text-center">
           <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-xl bg-slate-800">
             <img
-              src="assets/Mi%20foto.jpg"
+              src="assets/ANTONIO%20ITRIAGO.png"
               alt="Antonio Itriago"
               class="w-full h-full object-cover"
-              onerror="if (!this.dataset.triedRaw) { this.dataset.triedRaw = '1'; this.src = 'assets/Mi foto.jpg'; } else { this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); }"
+              onerror="if (!this.dataset.triedRaw) { this.dataset.triedRaw = '1'; this.src = 'assets/ANTONIO ITRIAGO.png'; } else { this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); }"
             />
             <div id="avatar-fallback" class="hidden w-full h-full flex items-center justify-center text-4xl font-extrabold text-sky-300">AI</div>
           </div>
@@ -70,7 +66,6 @@
           </span>
         </div>
 
-        <!-- Presentación ejecutiva -->
         <div class="lg:col-span-8 space-y-4">
           <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Centro de Operaciones · Bienvenido</p>
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Antonio Itriago</h1>
@@ -96,7 +91,6 @@
         </div>
       </div>
 
-      <!-- Sala de oficina con múltiples computadoras -->
       <div class="border-t border-slate-800 pt-7">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div>
@@ -109,7 +103,6 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- PC 1 -->
           <button type="button" data-jump="perfil" class="group text-left flex flex-col">
             <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-sky-400 rounded-2xl p-4 transition">
               <div class="flex items-center justify-between text-[11px] font-mono text-sky-300 mb-2">
@@ -126,7 +119,6 @@
             <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
           </button>
 
-          <!-- PC 2 -->
           <button type="button" data-jump="habilidades" class="group text-left flex flex-col">
             <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-emerald-400 rounded-2xl p-4 transition">
               <div class="flex items-center justify-between text-[11px] font-mono text-emerald-300 mb-2">
@@ -143,7 +135,6 @@
             <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
           </button>
 
-          <!-- PC 3 -->
           <button type="button" data-jump="proyectos" class="group text-left flex flex-col">
             <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-amber-400 rounded-2xl p-4 transition">
               <div class="flex items-center justify-between text-[11px] font-mono text-amber-300 mb-2">
@@ -160,7 +151,6 @@
             <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
           </button>
 
-          <!-- PC 4 -->
           <button type="button" data-jump="trayectoria" class="group text-left flex flex-col">
             <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-indigo-400 rounded-2xl p-4 transition">
               <div class="flex items-center justify-between text-[11px] font-mono text-indigo-300 mb-2">
@@ -178,12 +168,10 @@
           </button>
         </div>
 
-        <!-- Mesón continuo de oficina -->
         <div class="mt-1 h-4 rounded-xl bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 border border-slate-600/60 shadow-inner"></div>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: PERFIL Y FORTALEZAS -->
     <section id="tab-perfil" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
       <div>
         <h2 class="text-2xl font-bold text-white">Perfil Profesional y Fortalezas ENTJ-A</h2>
@@ -211,7 +199,6 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: HABILIDADES E IDIOMAS -->
     <section id="tab-habilidades" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
       <h2 class="text-2xl font-bold text-white">Habilidades Técnicas e Idiomas</h2>
       <div class="grid md:grid-cols-2 gap-5 text-sm">
@@ -231,7 +218,6 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 4: PROYECTOS -->
     <section id="tab-proyectos" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
       <h2 class="text-2xl font-bold text-white">Experiencia Reciente y Proyectos Independientes</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
@@ -273,7 +259,6 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 5: TRAYECTORIA E IMPACTO -->
     <section id="tab-trayectoria" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
       <h2 class="text-2xl font-bold text-white">Trayectoria, Logros y Educación</h2>
       <div class="space-y-4 text-sm">
