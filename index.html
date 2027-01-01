@@ -10,9 +10,12 @@
     body { font-family: 'Inter', sans-serif; }
     .office-bg {
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 40%),
-        linear-gradient(160deg, #0b1120 0%, #111827 55%, #0f172a 100%);
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.14), transparent 38%),
+        linear-gradient(160deg, #070d19 0%, #0f172a 55%, #111827 100%);
+    }
+    .monitor-glow {
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25), 0 18px 40px -15px rgba(2, 132, 199, 0.35);
     }
     .tab-panel { display: none; animation: fadeIn .25s ease; }
     .tab-panel.active { display: block; }
@@ -22,7 +25,7 @@
 <body class="office-bg min-h-screen text-slate-100 antialiased">
 
   <!-- Barra superior tipo escritorio de oficina -->
-  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur border-b border-slate-800">
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
@@ -38,7 +41,7 @@
 
     <!-- Pestañas del Resumen Curricular -->
     <nav aria-label="Secciones del resumen curricular" class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto">
-      <button data-tab="recepcion" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap">1. Recepción</button>
+      <button data-tab="recepcion" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap">1. Recepción (Oficina)</button>
       <button data-tab="perfil" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">2. Perfil y ENTJ-A</button>
       <button data-tab="habilidades" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">3. Habilidades e Idiomas</button>
       <button data-tab="proyectos" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">4. Proyectos (Suite -EM)</button>
@@ -48,16 +51,17 @@
 
   <main class="max-w-6xl mx-auto px-4 py-8">
 
-    <!-- PESTAÑA 1: RECEPCIÓN -->
-    <section id="tab-recepcion" class="tab-panel active bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-      <div class="grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-4 flex flex-col items-center text-center">
-          <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-xl bg-slate-800">
+    <!-- PESTAÑA 1: RECEPCIÓN CON OFICINA DE VARIAS COMPUTADORAS -->
+    <section id="tab-recepcion" class="tab-panel active bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Retrato principal -->
+        <div class="lg:col-span-4 flex flex-col items-center text-center">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-xl bg-slate-800">
             <img
-              src="assets/63101.jpg"
+              src="assets/Mi%20foto.jpg"
               alt="Antonio Itriago"
               class="w-full h-full object-cover"
-              onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+              onerror="if (!this.dataset.triedRaw) { this.dataset.triedRaw = '1'; this.src = 'assets/Mi foto.jpg'; } else { this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); }"
             />
             <div id="avatar-fallback" class="hidden w-full h-full flex items-center justify-center text-4xl font-extrabold text-sky-300">AI</div>
           </div>
@@ -66,12 +70,13 @@
           </span>
         </div>
 
-        <div class="md:col-span-8 space-y-4">
-          <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Despacho Virtual · Bienvenido</p>
+        <!-- Presentación ejecutiva -->
+        <div class="lg:col-span-8 space-y-4">
+          <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Centro de Operaciones · Bienvenido</p>
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Antonio Itriago</h1>
           <p class="text-lg sm:text-xl text-sky-200 font-medium">Analista | Programador | Diseñador de Sistemas</p>
           <p class="text-slate-300 leading-relaxed">
-            Más de 20 años construyendo arquitecturas de software modernas (React, Node.js, Vite), automatización por WhatsApp y sistemas críticos de alta confiabilidad. Navega por las pestañas superiores para explorar cada apartado de mi resumen curricular.
+            Más de 20 años construyendo arquitecturas de software modernas (React, Node.js, Vite), automatización por WhatsApp y sistemas críticos de alta confiabilidad. Haz clic en cualquiera de las computadoras de la oficina o en las pestañas superiores para abrir cada sección.
           </p>
 
           <div class="grid sm:grid-cols-3 gap-3 pt-2 text-sm">
@@ -89,6 +94,92 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Sala de oficina con múltiples computadoras -->
+      <div class="border-t border-slate-800 pt-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Estaciones de Trabajo Conectadas</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Cada monitor representa un área de tu resumen curricular y red local.</p>
+          </div>
+          <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+            LAN · 4 NODOS ACTIVOS
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- PC 1 -->
+          <button type="button" data-jump="perfil" class="group text-left flex flex-col">
+            <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-sky-400 rounded-2xl p-4 transition">
+              <div class="flex items-center justify-between text-[11px] font-mono text-sky-300 mb-2">
+                <span>PC-01 · DIRECCIÓN</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-3 border border-slate-800 min-h-[104px] flex flex-col justify-between">
+                <div class="text-xs font-bold text-white">Perfil ENTJ-A</div>
+                <p class="text-[11px] text-slate-400 leading-snug">Liderazgo estratégico, ejecución y resolución autónoma.</p>
+                <span class="text-[11px] text-sky-400 font-semibold mt-2">Abrir pestaña →</span>
+              </div>
+            </div>
+            <div class="mx-auto w-10 h-3 bg-slate-700"></div>
+            <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
+          </button>
+
+          <!-- PC 2 -->
+          <button type="button" data-jump="habilidades" class="group text-left flex flex-col">
+            <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-emerald-400 rounded-2xl p-4 transition">
+              <div class="flex items-center justify-between text-[11px] font-mono text-emerald-300 mb-2">
+                <span>PC-02 · INGENIERÍA</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-3 border border-slate-800 min-h-[104px] flex flex-col justify-between">
+                <div class="text-xs font-bold text-white">Stack &amp; Idiomas</div>
+                <p class="text-[11px] text-slate-400 leading-snug">React, Node.js, COBOL 85, ArcGIS, HWID y 3 idiomas.</p>
+                <span class="text-[11px] text-emerald-400 font-semibold mt-2">Abrir pestaña →</span>
+              </div>
+            </div>
+            <div class="mx-auto w-10 h-3 bg-slate-700"></div>
+            <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
+          </button>
+
+          <!-- PC 3 -->
+          <button type="button" data-jump="proyectos" class="group text-left flex flex-col">
+            <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-amber-400 rounded-2xl p-4 transition">
+              <div class="flex items-center justify-between text-[11px] font-mono text-amber-300 mb-2">
+                <span>PC-03 · SUITE -EM</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-3 border border-slate-800 min-h-[104px] flex flex-col justify-between">
+                <div class="text-xs font-bold text-white">Sistemas &amp; Trípticos</div>
+                <p class="text-[11px] text-slate-400 leading-snug">MOVEM, DENTEM, CUREM, LUREM y CITEM.</p>
+                <span class="text-[11px] text-amber-400 font-semibold mt-2">Abrir pestaña →</span>
+              </div>
+            </div>
+            <div class="mx-auto w-10 h-3 bg-slate-700"></div>
+            <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
+          </button>
+
+          <!-- PC 4 -->
+          <button type="button" data-jump="trayectoria" class="group text-left flex flex-col">
+            <div class="monitor-glow bg-slate-950 border-2 border-slate-700 group-hover:border-indigo-400 rounded-2xl p-4 transition">
+              <div class="flex items-center justify-between text-[11px] font-mono text-indigo-300 mb-2">
+                <span>PC-04 · ARCHIVO</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-3 border border-slate-800 min-h-[104px] flex flex-col justify-between">
+                <div class="text-xs font-bold text-white">Historial &amp; Logros</div>
+                <p class="text-[11px] text-slate-400 leading-snug">PDVSA, Policlínica PLC, MEDITOTAL, SOLTUCA e IUTIRLA.</p>
+                <span class="text-[11px] text-indigo-400 font-semibold mt-2">Abrir pestaña →</span>
+              </div>
+            </div>
+            <div class="mx-auto w-10 h-3 bg-slate-700"></div>
+            <div class="mx-auto w-24 h-2 rounded-full bg-slate-600"></div>
+          </button>
+        </div>
+
+        <!-- Mesón continuo de oficina -->
+        <div class="mt-1 h-4 rounded-xl bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 border border-slate-600/60 shadow-inner"></div>
       </div>
     </section>
 
@@ -216,14 +307,21 @@
   <script>
     const buttons = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.tab-panel');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        buttons.forEach(b => b.className = 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap');
-        btn.className = 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap';
-        panels.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+    const jumps = document.querySelectorAll('[data-jump]');
+
+    function activateTab(target) {
+      buttons.forEach(b => {
+        const active = b.dataset.tab === target;
+        b.className = active
+          ? 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap'
+          : 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap';
       });
-    });
+      panels.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+    jumps.forEach(el => el.addEventListener('click', () => activateTab(el.dataset.jump)));
   </script>
 </body>
 </html>
