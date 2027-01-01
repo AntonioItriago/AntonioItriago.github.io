@@ -3,280 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antonio Itriago | Analista Programador de Sistemas</title>
-  <meta name="description" content="Portafolio profesional de Antonio Itriago, Analista, Diseñador y Desarrollador de Sistemas de Información Computarizados en Barcelona, Anzoátegui, Venezuela. Suite de software ASISTEM, CUREM, LUREM, DENTEM, RESTEM, MOVEM, ESCOLAM, BUSIDEM y CITEM." />
-  <meta name="keywords" content="Antonio Itriago, Analista Programador, Sistemas de Información, Barcelona Anzoátegui, ASISTEM, CUREM, LUREM, DENTEM, RESTEM, MOVEM, ESCOLAM, BUSIDEM, CITEM, Desarrollo Web, Software a medida" />
-  <meta name="author" content="Antonio Itriago" />
-  <meta property="og:title" content="Antonio Itriago | Analista Programador de Sistemas" />
-  <meta name="google-site-verification" content="23FIpoAyqk1sG0wJkDjH-jMMF-bKvXdeUDTKhmejb6Q" />
-  <meta property="og:description" content="Soluciones de software a medida, portables y sin suscripciones mensuales. Conoce la suite ASISTEM, CUREM, LUREM, DENTEM, RESTEM, MOVEM y más." />
-  <meta property="og:type" content="website" />
+  <title>Antonio Itriago | Oficina Virtual — Analista y Programador</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-    .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
+    body { font-family: 'Inter', sans-serif; }
+    .office-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 40%),
+        linear-gradient(160deg, #0b1120 0%, #111827 55%, #0f172a 100%);
+    }
+    .tab-panel { display: none; animation: fadeIn .25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="office-bg min-h-screen text-slate-100 antialiased">
 
-  <!-- Navegación -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#inicio" class="font-extrabold text-xl tracking-tight text-slate-900">
-        Antonio <span class="text-blue-600">Itriago</span>
-      </a>
-      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
-        <a href="#perfil" class="hover:text-blue-600 transition">Perfil</a>
-        <a href="#sistemas" class="hover:text-blue-600 transition">Sistemas</a>
-        <a href="#tecnologias" class="hover:text-blue-600 transition">Tecnologías</a>
-        <a href="#formacion" class="hover:text-blue-600 transition">Formación e Idiomas</a>
-        <a href="docs/CV_Antonio_Itriago_2026_Formal.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition">CV (PDF)</a>
-        <a href="#contacto" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Contacto</a>
-      </nav>
+  <!-- Barra superior tipo escritorio de oficina -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <span class="font-bold tracking-tight text-white">ASISTEM · Oficina Virtual</span>
+        <span class="hidden sm:inline text-xs text-slate-400">Barcelona, Anzoátegui</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="docs/CV_Antonio_Itriago_2026_Formal.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">CV PDF</a>
+        <a href="docs/cv_antonio_itriago.md" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">CV MD</a>
+        <a href="https://wa.me/584122525407" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">WhatsApp</a>
+      </div>
     </div>
+
+    <!-- Pestañas del Resumen Curricular -->
+    <nav aria-label="Secciones del resumen curricular" class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto">
+      <button data-tab="recepcion" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap">1. Recepción</button>
+      <button data-tab="perfil" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">2. Perfil y ENTJ-A</button>
+      <button data-tab="habilidades" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">3. Habilidades e Idiomas</button>
+      <button data-tab="proyectos" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">4. Proyectos (Suite -EM)</button>
+      <button data-tab="trayectoria" class="tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap">5. Trayectoria e Impacto</button>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section id="inicio" class="gradient-bg text-white py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-full">
-          Barcelona, Anzoátegui, Venezuela
-        </span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-          Antonio Itriago
-        </h1>
-        <p class="text-xl sm:text-2xl text-blue-200 font-medium mb-4">
-          Analista, Diseñador y Desarrollador de Sistemas de Información Computarizados
-        </p>
-        <p class="text-slate-300 text-lg leading-relaxed mb-8">
-          T.S.U. en Informática independiente especializado en desarrollo de software de ciclo completo, mantenimiento preventivo y correctivo de equipos, y arquitecturas portables de pago único sin suscripciones mensuales.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#sistemas" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 transition">
-            Ver Suite de Sistemas
-          </a>
-          <a href="docs/CV_Antonio_Itriago_2026_Formal.pdf" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white text-slate-900 hover:bg-slate-100 font-semibold rounded-xl transition">
-            Descargar CV (PDF)
-          </a>
-          <a href="#contacto" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold rounded-xl transition">
-            Contactar ahora
-          </a>
-        </div>
-        <p class="mt-4 text-xs text-slate-400">
-          También disponible en versión editable:
-          <a href="docs/cv_antonio_itriago.md" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:underline">cv_antonio_itriago.md</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <main class="max-w-6xl mx-auto px-4 py-8">
 
-  <!-- Sobre mí / Perfil -->
-  <section id="perfil" class="py-16 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8 items-start">
-        <div class="md:col-span-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Enfoque Profesional</h2>
-          <p class="text-slate-600 leading-relaxed mb-4">
-            Desarrollo soluciones computarizadas prácticas, intuitivas y listas para trabajar en redes locales o en la nube, diseñadas especialmente para que recepcionistas, médicos, abogados, personal de restaurantes y transportistas las utilicen sin complicaciones técnicas.
+    <!-- PESTAÑA 1: RECEPCIÓN -->
+    <section id="tab-recepcion" class="tab-panel active bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 flex flex-col items-center text-center">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-xl bg-slate-800">
+            <img
+              src="assets/63101.jpg"
+              alt="Antonio Itriago"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+            />
+            <div id="avatar-fallback" class="hidden w-full h-full flex items-center justify-center text-4xl font-extrabold text-sky-300">AI</div>
+          </div>
+          <span class="mt-3 inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+            Perfil ENTJ-A · T.S.U. Informática
+          </span>
+        </div>
+
+        <div class="md:col-span-8 space-y-4">
+          <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Despacho Virtual · Bienvenido</p>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Antonio Itriago</h1>
+          <p class="text-lg sm:text-xl text-sky-200 font-medium">Analista | Programador | Diseñador de Sistemas</p>
+          <p class="text-slate-300 leading-relaxed">
+            Más de 20 años construyendo arquitecturas de software modernas (React, Node.js, Vite), automatización por WhatsApp y sistemas críticos de alta confiabilidad. Navega por las pestañas superiores para explorar cada apartado de mi resumen curricular.
           </p>
-          <p class="text-slate-600 leading-relaxed">
-            Mi arquitectura prioriza la <strong>portabilidad absoluta</strong> (sin rutas rígidas ni configuraciones complejas), la autonomía operativa frente a fallas de conexión y modelos de licencia de pago único que protegen la inversión de cada cliente.
-          </p>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-          <h3 class="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider">Perfil Ejecutivo</h3>
-          <ul class="space-y-3 text-sm text-slate-600">
-            <li class="flex justify-between"><span>Profesión:</span> <strong class="text-slate-900">T.S.U. en Informática</strong></li>
-            <li class="flex justify-between"><span>Personalidad:</span> <strong class="text-slate-900">ENTJ-A (Comandante)</strong></li>
-            <li class="flex justify-between"><span>Modalidad:</span> <strong class="text-slate-900">Independiente / Remoto / Local</strong></li>
-            <li class="flex justify-between"><span>Experiencia:</span> <strong class="text-slate-900">Análisis, Diseño y Soporte</strong></li>
-          </ul>
+
+          <div class="grid sm:grid-cols-3 gap-3 pt-2 text-sm">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Teléfono / WhatsApp</div>
+              <div class="font-semibold text-white mt-0.5">0412-2525407</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Correo</div>
+              <div class="font-semibold text-white mt-0.5 break-all">antoniojitriagoc@gmail.com</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Ubicación</div>
+              <div class="font-semibold text-white mt-0.5">Barcelona, Anzoátegui</div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Portafolio Suite -EM -->
-  <section id="sistemas" class="py-20 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-3xl font-bold text-slate-900 mb-3">Suite de Sistemas de Gestión</h2>
-        <p class="text-slate-600">Aplicaciones modulares desarrolladas para automatizar procesos reales en clínicas, bufetes, restaurantes, escuelas, empresas y transporte.</p>
+    <!-- PESTAÑA 2: PERFIL Y FORTALEZAS -->
+    <section id="tab-perfil" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Perfil Profesional y Fortalezas ENTJ-A</h2>
+        <p class="text-slate-300 mt-2 leading-relaxed">
+          T.S.U. en Informática con más de 20 años de trayectoria. Orientado a objetivos, determinación y eficiencia operativa, integrando IA y control por voz en entornos modernos.
+        </p>
       </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- ASISTEM -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-blue-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-md mb-3">RRHH / Asistencia</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">ASISTEM</h3>
-            <p class="text-sm text-slate-600 mb-4">Control de asistencia PWA con geocerca Leaflet, validación facial en vivo (liveness.js), turnos, cierre administrativo auditado, exportación CSV y backend en Google Apps Script.</p>
-          </div>
-          <a href="docs/asistem-triptico.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700 transition">
-            Ver folleto interactivo →
-          </a>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-300">Enfoque en Objetivos</h3>
+          <p class="text-sm text-slate-300 mt-1">Alta capacidad de concentración y dedicación para cumplir hitos de desarrollo en tiempos récord.</p>
         </div>
-        <!-- CUREM -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-md mb-3">Salud</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">CUREM</h3>
-            <p class="text-sm text-slate-600 mb-4">Sistema integral para gestión de consultorios y prácticas médicas, control de pacientes, historias y agenda.</p>
-          </div>
-          <a href="docs/curem-triptico.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition">
-            Ver folleto interactivo →
-          </a>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-300">Resolución Autónoma</h3>
+          <p class="text-sm text-slate-300 mt-1">Aptitud natural para construir arquitecturas de software de manera independiente.</p>
         </div>
-        <!-- LUREM -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-amber-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded-md mb-3">Legal</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">LUREM</h3>
-            <p class="text-sm text-slate-600 mb-4">Gestión de despachos y práctica jurídica: expedientes, seguimiento de casos, clientes y control administrativo.</p>
-          </div>
-          <a href="docs/lurem-triptico.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-800 transition">
-            Ver folleto interactivo →
-          </a>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-300">Pensamiento Racional y Planificador</h3>
+          <p class="text-sm text-slate-300 mt-1">Ejecución basada en planificación estratégica y análisis lógico.</p>
         </div>
-        <!-- DENTEM -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-cyan-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-cyan-100 text-cyan-800 rounded-md mb-3">Odontología</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">DENTEM</h3>
-            <p class="text-sm text-slate-600 mb-4">Control odontológico con odontograma interactivo asistido por voz y reserva de citas automatizada vía WhatsApp.</p>
-          </div>
-          <a href="docs/dentem-triptico.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition">
-            Ver folleto interactivo →
-          </a>
-        </div>
-        <!-- RESTEM -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-orange-100 text-orange-800 rounded-md mb-3">Gastronomía</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">RESTEM</h3>
-            <p class="text-sm text-slate-600">Sistema en tiempo real para restaurantes con módulos de comensal, mesonero, caja, administración y tasa BCV.</p>
-          </div>
-        </div>
-        <!-- MOVEM -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-md mb-3">Movilidad</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">MOVEM</h3>
-            <p class="text-sm text-slate-600">Plataforma de despacho de taxis y transporte en tiempo real con Socket.io, mapas interactivos y geolocalización.</p>
-          </div>
-        </div>
-        <!-- ESCOLAM -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-indigo-100 text-indigo-800 rounded-md mb-3">Educación</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">ESCOLAM</h3>
-            <p class="text-sm text-slate-600">Sistema de inscripción y control académico para gestión de alumnos, docentes, turnos, grados y secciones.</p>
-          </div>
-        </div>
-        <!-- BUSIDEM -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-purple-100 text-purple-800 rounded-md mb-3">Fintech / Tránsito</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">BUSIDEM</h3>
-            <p class="text-sm text-slate-600">Billetera digital y cobro de pasaje urbano con códigos QR, recargas C2P, panel de chofer y administración de líneas.</p>
-          </div>
-        </div>
-        <!-- CITEM -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-teal-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-teal-100 text-teal-800 rounded-md mb-3">Automatización</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">CITEM</h3>
-            <p class="text-sm text-slate-600 mb-4">Arquitectura de bot automatizado para agendamiento de citas y recordatorios directamente a través de WhatsApp.</p>
-          </div>
-          <a href="docs/citem-triptico.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-teal-700 hover:text-teal-800 transition">
-            Ver folleto interactivo →
-          </a>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-300">Liderazgo Asertivo</h3>
+          <p class="text-sm text-slate-300 mt-1">Eficiencia en la gestión de personas y coordinación de flujos técnicos.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Tecnologías -->
-  <section id="tecnologias" class="py-16 bg-white border-y border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-8 text-center">Stack Tecnológico y Herramientas</h2>
-      <div class="flex flex-wrap justify-center gap-3">
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">React & Vite</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">TypeScript / JavaScript</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Node.js & Express</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Socket.io (Tiempo Real)</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">PWAs y Validación Facial</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Electron (Apps de Escritorio)</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Tailwind CSS & Material UI</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Google Sheets & Apps Script</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Leaflet / OpenStreetMap</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Automatización WhatsApp</span>
-        <span class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg text-sm font-medium">Soporte y Mantenimiento PC</span>
+    <!-- PESTAÑA 3: HABILIDADES E IDIOMAS -->
+    <section id="tab-habilidades" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+      <h2 class="text-2xl font-bold text-white">Habilidades Técnicas e Idiomas</h2>
+      <div class="grid md:grid-cols-2 gap-5 text-sm">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-emerald-300 text-base">Stack y Sistemas</h3>
+          <p class="text-slate-300"><strong>Desarrollo Moderno:</strong> React, Vite, Node.js, Socket.io (tiempo real).</p>
+          <p class="text-slate-300"><strong>Legacy y SIG:</strong> RM COBOL 85, 4th Dimension (4D), ArcGIS.</p>
+          <p class="text-slate-300"><strong>Seguridad:</strong> Licencias HWID, ofuscación y minificación de código.</p>
+          <p class="text-slate-300"><strong>Redes y BD:</strong> Novell, UNIX, Windows/Mac, administración de bases de datos.</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-sky-300 text-base">Idiomas</h3>
+          <p class="text-slate-300"><strong>Español:</strong> Nativo.</p>
+          <p class="text-slate-300"><strong>Italiano:</strong> Bilingüe / Avanzado.</p>
+          <p class="text-slate-300"><strong>Inglés:</strong> Intermedio.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Formación e Idiomas -->
-  <section id="formacion" class="py-16 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
-      <div class="bg-white p-8 rounded-2xl border border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Formación y Certificaciones</h2>
-        <ul class="space-y-4 text-slate-600">
-          <li>
-            <strong class="text-slate-900 block">T.S.U. en Informática</strong>
-            IUTIRLA — Especialización en Sistemas de Información Computarizados.
-          </li>
-          <li>
-            <strong class="text-slate-900 block">Certificaciones Complementarias</strong>
-            31 certificados en áreas técnicas y operativas, incluyendo sistemas petroleros, lengua y cultura italiana (Roma, 1991–1992) y curso de primeros auxilios.
-          </li>
-        </ul>
+    <!-- PESTAÑA 4: PROYECTOS -->
+    <section id="tab-proyectos" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+      <h2 class="text-2xl font-bold text-white">Experiencia Reciente y Proyectos Independientes</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">MOVEM</h3>
+            <p class="text-slate-300 mt-1">Gestión integral para líneas de transporte y taxis, control de flotas y asignación.</p>
+          </div>
+          <a href="docs/asistem-triptico.html" target="_blank" rel="noopener noreferrer" class="mt-4 text-sky-400 font-semibold hover:underline">Ver folletos →</a>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">DENTEM</h3>
+            <p class="text-slate-300 mt-1">Gestión odontológica con odontograma activado por voz (Web Speech API).</p>
+          </div>
+          <a href="docs/dentem-triptico.html" target="_blank" rel="noopener noreferrer" class="mt-4 text-cyan-400 font-semibold hover:underline">Ver tríptico →</a>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">CUREM</h3>
+            <p class="text-slate-300 mt-1">Software integral para historias médicas y clínicas.</p>
+          </div>
+          <a href="docs/curem-triptico.html" target="_blank" rel="noopener noreferrer" class="mt-4 text-emerald-400 font-semibold hover:underline">Ver tríptico →</a>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">LUREM</h3>
+            <p class="text-slate-300 mt-1">Plataforma integral para bufetes y prácticas legales.</p>
+          </div>
+          <a href="docs/lurem-triptico.html" target="_blank" rel="noopener noreferrer" class="mt-4 text-amber-400 font-semibold hover:underline">Ver tríptico →</a>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">CITEM</h3>
+            <p class="text-slate-300 mt-1">Centro inteligente de citas médicas con IA y WhatsApp 24/7.</p>
+          </div>
+          <a href="docs/citem-triptico.html" target="_blank" rel="noopener noreferrer" class="mt-4 text-teal-400 font-semibold hover:underline">Ver tríptico →</a>
+        </div>
       </div>
+    </section>
 
-      <div class="bg-white p-8 rounded-2xl border border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Idiomas</h2>
-        <ul class="space-y-4 text-slate-600">
-          <li>
-            <strong class="text-slate-900 block">Español</strong>
-            Nativo.
-          </li>
-          <li>
-            <strong class="text-slate-900 block">Italiano — Nivel Avanzado</strong>
-            Hablado, leído y escrito (residencia en Roma, Italia, 1991–1992).
-          </li>
-          <li>
-            <strong class="text-slate-900 block">Inglés — Nivel Intermedio</strong>
-            Leído y hablado.
-          </li>
-        </ul>
+    <!-- PESTAÑA 5: TRAYECTORIA E IMPACTO -->
+    <section id="tab-trayectoria" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+      <h2 class="text-2xl font-bold text-white">Trayectoria, Logros y Educación</h2>
+      <div class="space-y-4 text-sm">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-white">PDVSA — Técnico de Apoyo a Proyectos (Dic 2005 – May 2024)</h3>
+          <p class="text-slate-300 mt-1">Integración de datos críticos de superficie y subsuelo mediante SIG; administración de ArcGIS para planos vectoriales y datos geológicos.</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-white">Policlínica Puerto La Cruz, C.A. — Jefe de Informática (Mar 2003 – Nov 2005)</h3>
+          <p class="text-slate-300 mt-1">Liderazgo del departamento, administración del sistema hospitalario SISAC en Novell, soporte técnico y licencias.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+            <h3 class="font-bold text-emerald-300">MEDITOTAL (Salud)</h3>
+            <p class="text-slate-300 mt-1">Automatización del registro de afiliados: <strong>80% menos tiempo</strong> de atención.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+            <h3 class="font-bold text-emerald-300">SOLTUCA (Manufactura)</h3>
+            <p class="text-slate-300 mt-1"><strong>80% más visibilidad</strong> de producción y <strong>90% de optimización</strong> en inventario.</p>
+          </div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-300">Educación</h3>
+          <p class="text-slate-300 mt-1">T.S.U. en Informática — IUTIRLA (1995).</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contacto -->
-  <section id="contacto" class="gradient-bg text-white py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold mb-4">¿Necesitas un sistema a medida o soporte técnico?</h2>
-      <p class="text-slate-300 mb-8">Disponible para proyectos de desarrollo, implementaciones locales, trabajo remoto y consultoría en Anzoátegui y toda Venezuela.</p>
+  </main>
 
-      <div class="grid sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto mb-8">
-        <a href="mailto:antoniojitriagoc@gmail.com" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-700 p-4 rounded-xl transition">
-          <span class="text-xs text-blue-300 uppercase font-semibold block mb-1">Correo electrónico</span>
-          <span class="text-sm font-medium break-all">antoniojitriagoc@gmail.com</span>
-        </a>
-        <a href="tel:04122525407" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-700 p-4 rounded-xl transition">
-          <span class="text-xs text-blue-300 uppercase font-semibold block mb-1">Teléfono principal</span>
-          <span class="text-sm font-medium">0412-2525407</span>
-        </a>
-      </div>
-
-      <p class="text-xs text-slate-400">
-        © 2026 Antonio Itriago · Barcelona, Anzoátegui, Venezuela
-      </p>
-    </div>
-  </section>
-
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.className = 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 whitespace-nowrap');
+        btn.className = 'tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 whitespace-nowrap';
+        panels.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+      });
+    });
+  </script>
 </body>
 </html>
