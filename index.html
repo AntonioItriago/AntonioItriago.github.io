@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Antonio Itriago | Oficina Virtual — Analista y Programador</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
@@ -176,7 +177,7 @@
               </div>
               <div class="bg-slate-900 rounded-lg p-3 border border-slate-800 min-h-[98px] flex flex-col justify-between">
                 <div class="text-xs font-bold text-white">Anexos</div>
-                <p class="text-[11px] text-slate-400 leading-snug">Carpeta docs/anexos.</p>
+                <p class="text-[11px] text-slate-400 leading-snug">OCR y carpeta docs/anexos.</p>
                 <span class="text-[11px] text-fuchsia-400 font-semibold mt-2">Abrir →</span>
               </div>
             </div>
@@ -304,21 +305,27 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 6: ANEXOS -->
+    <!-- PESTAÑA 6: ANEXOS CON OCR Y GESTOR DE MANIFEST -->
     <section id="tab-anexos" class="tab-panel bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-bold text-white">Anexos (`docs/anexos`)</h2>
           <p class="text-sm text-slate-300 mt-1">
-            Lee automáticamente los archivos de <code>docs/anexos</code> desde GitHub (o <code>manifest.json</code> si lo agregas) y carga cada documento en el visor.
+            Lee los archivos en <code>docs/anexos</code>, extrae texto con OCR para usar como referencia y te permite exportar <code>manifest.json</code> al agregar nuevos anexos.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btn-recargar-anexos" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
             Actualizar carpeta
           </button>
+          <button type="button" id="btn-ocr-todos" class="px-3.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-bold">
+            OCR a todos (JPG)
+          </button>
+          <button type="button" id="btn-exportar-manifest" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            Descargar manifest.json
+          </button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer">
-            Probar archivos locales
+            Agregar / probar archivos
             <input id="input-anexos-local" type="file" multiple accept="image/*,.pdf,.html,.md,.txt" class="hidden" />
           </label>
         </div>
@@ -327,20 +334,40 @@
       <div id="anexos-estado" class="text-xs text-slate-400 font-mono">Cargando anexos...</div>
 
       <div class="grid lg:grid-cols-12 gap-6">
-        <div id="anexos-lista" class="lg:col-span-5 space-y-2.5"></div>
+        <div id="anexos-lista" class="lg:col-span-5 space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
 
-        <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5 min-h-[360px] flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+        <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
             <div>
               <div id="visor-titulo" class="text-sm font-bold text-white">Selecciona un anexo</div>
               <div id="visor-archivo" class="text-xs text-slate-400 font-mono">—</div>
             </div>
-            <a id="visor-externo" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
-              Abrir aparte
-            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-ocr-actual" class="hidden px-3 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold">
+                Leer JPG (OCR)
+              </button>
+              <a id="visor-externo" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold">
+                Abrir link
+              </a>
+            </div>
           </div>
-          <div id="visor-contenido" class="flex-1 flex items-center justify-center text-sm text-slate-400 text-center p-4">
-            Haz clic en cualquier elemento de la lista para cargarlo aquí.
+
+          <div id="visor-contenido" class="min-h-[300px] flex items-center justify-center text-sm text-slate-400 text-center p-3">
+            Haz clic en cualquier anexo para cargarlo aquí.
+          </div>
+
+          <!-- Referencia editable + OCR -->
+          <div class="border-t border-slate-800 pt-4 space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-300">
+              Nombre de referencia (editable; se guarda en este navegador y entra en <code>manifest.json</code>)
+            </label>
+            <div class="flex gap-2">
+              <input id="input-ref-titulo" type="text" placeholder="Ej. Certificado PDVSA — Sistemas Petroleros" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <button type="button" id="btn-guardar-ref" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
+                Guardar
+              </button>
+            </div>
+            <textarea id="ocr-texto" rows="4" readonly placeholder="Aquí aparecerá el texto leído por OCR de la imagen..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 font-mono"></textarea>
           </div>
         </div>
       </div>
@@ -368,11 +395,26 @@
     buttons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
     jumps.forEach(el => el.addEventListener('click', () => activateTab(el.dataset.jump)));
 
-    // --- Visor dinámico de docs/anexos ---
+    // --- Anexos + OCR + manifest.json ---
     const REPO_OWNER = 'AntonioItriago';
     const REPO_NAME = 'AntonioItriago.github.io';
     const ANEXOS_PATH = 'docs/anexos';
+    const STORAGE_KEY = 'asistem_anexos_refs_v1';
+
+    let anexosData = [];
+    let anexoActualIdx = -1;
     let anexosCargados = false;
+
+    function getSavedRefs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch (_) { return {}; }
+    }
+
+    function saveRef(nombre, refObj) {
+      const refs = getSavedRefs();
+      refs[nombre] = { ...(refs[nombre] || {}), ...refObj };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(refs));
+    }
 
     function formatearNombre(nombre) {
       return nombre
@@ -383,76 +425,118 @@
         .replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function mostrarEnVisor(item) {
-      const tituloEl = document.getElementById('visor-titulo');
-      const archivoEl = document.getElementById('visor-archivo');
-      const externoEl = document.getElementById('visor-externo');
-      const contEl = document.getElementById('visor-contenido');
+    function esImagen(nombre) {
+      return /\.(png|jpe?g|webp|gif|svg)$/i.test(nombre);
+    }
 
-      tituloEl.textContent = item.titulo;
-      archivoEl.textContent = item.nombre;
+    function mostrarEnVisor(idx) {
+      const item = anexosData[idx];
+      if (!item) return;
+      anexoActualIdx = idx;
+
+      document.getElementById('visor-titulo').textContent = item.titulo;
+      document.getElementById('visor-archivo').textContent = item.nombre;
+      document.getElementById('input-ref-titulo').value = item.titulo;
+      document.getElementById('ocr-texto').value = item.ocr || '';
+
+      const externoEl = document.getElementById('visor-externo');
       externoEl.href = item.url;
       externoEl.classList.remove('hidden');
 
+      const btnOcr = document.getElementById('btn-ocr-actual');
+      btnOcr.classList.toggle('hidden', !esImagen(item.nombre));
+
+      const contEl = document.getElementById('visor-contenido');
       const lower = item.nombre.toLowerCase();
-      if (/\.(png|jpe?g|webp|gif|svg)$/.test(lower)) {
-        contEl.innerHTML = `<img src="${item.url}" alt="${item.titulo}" class="max-h-[460px] w-auto rounded-xl border border-slate-800 object-contain" />`;
+      if (esImagen(lower)) {
+        contEl.innerHTML = `<img src="${item.url}" alt="${item.titulo}" class="max-h-[380px] w-auto rounded-xl border border-slate-800 object-contain" />`;
       } else if (/\.pdf$/.test(lower)) {
-        contEl.innerHTML = `<iframe src="${item.url}" class="w-full h-[460px] rounded-xl border border-slate-800 bg-white" title="${item.titulo}"></iframe>`;
+        contEl.innerHTML = `<iframe src="${item.url}" class="w-full h-[380px] rounded-xl border border-slate-800 bg-white" title="${item.titulo}"></iframe>`;
       } else {
-        contEl.innerHTML = `<iframe src="${item.url}" class="w-full h-[460px] rounded-xl border border-slate-800 bg-slate-900" title="${item.titulo}"></iframe>`;
+        contEl.innerHTML = `<iframe src="${item.url}" class="w-full h-[380px] rounded-xl border border-slate-800 bg-slate-900" title="${item.titulo}"></iframe>`;
       }
     }
 
-    function renderListaAnexos(items) {
+    function renderListaAnexos() {
       const listaEl = document.getElementById('anexos-lista');
       const estadoEl = document.getElementById('anexos-estado');
 
-      if (!items.length) {
-        estadoEl.textContent = 'La carpeta docs/anexos está vacía o aún no se publica en GitHub.';
-        listaEl.innerHTML = '<div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400">Sube imágenes o PDFs a <code>docs/anexos</code> para verlos aquí.</div>';
+      if (!anexosData.length) {
+        estadoEl.textContent = 'No se encontraron archivos en docs/anexos.';
+        listaEl.innerHTML = '<div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400">Sube JPG/PDF a <code>docs/anexos</code> o usa "Agregar / probar archivos".</div>';
         return;
       }
 
-      estadoEl.textContent = `${items.length} anexo(s) detectado(s). Toca uno para cargarlo.`;
+      estadoEl.textContent = `${anexosData.length} anexo(s) listos. Toca uno para ver o leer con OCR.`;
       listaEl.innerHTML = '';
 
-      items.forEach((item, idx) => {
+      anexosData.forEach((item, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full text-left p-3.5 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 transition flex items-center justify-between gap-3';
+        const activa = idx === anexoActualIdx;
+        btn.className = `w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${
+          activa ? 'bg-slate-800 border-fuchsia-400' : 'bg-slate-950/70 hover:bg-slate-800 border-slate-800'
+        }`;
         btn.innerHTML = `
-          <div>
-            <div class="text-sm font-bold text-white">${item.titulo}</div>
-            <div class="text-[11px] text-slate-400 font-mono">${item.nombre}</div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white truncate">${item.titulo}</div>
+            <div class="text-[11px] text-slate-400 font-mono truncate">${item.nombre}</div>
           </div>
-          <span class="text-xs text-fuchsia-400 font-semibold">Cargar →</span>
+          <span class="text-xs text-fuchsia-400 font-semibold shrink-0">${item.ocr ? 'OCR ✓' : 'Abrir →'}</span>
         `;
-        btn.addEventListener('click', () => mostrarEnVisor(item));
+        btn.addEventListener('click', () => {
+          mostrarEnVisor(idx);
+          renderListaAnexos();
+        });
         listaEl.appendChild(btn);
-        if (idx === 0) mostrarEnVisor(item);
       });
+    }
+
+    async function ejecutarOCR(idx) {
+      const item = anexosData[idx];
+      if (!item || !esImagen(item.nombre)) return;
+
+      const estadoEl = document.getElementById('anexos-estado');
+      const ocrArea = document.getElementById('ocr-texto');
+      estadoEl.textContent = `Leyendo ${item.nombre} con OCR...`;
+
+      try {
+        const result = await Tesseract.recognize(item.url, 'spa+eng');
+        const texto = (result.data?.text || '').trim();
+        item.ocr = texto;
+
+        const primeraLinea = texto.split('\n').map(l => l.trim()).find(l => l.length > 5);
+        if (primeraLinea && /^certificados varios/i.test(item.titulo)) {
+          item.titulo = primeraLinea.slice(0, 75);
+        }
+
+        saveRef(item.nombre, { titulo: item.titulo, ocr: item.ocr });
+        if (anexoActualIdx === idx) {
+          document.getElementById('visor-titulo').textContent = item.titulo;
+          document.getElementById('input-ref-titulo').value = item.titulo;
+          ocrArea.value = texto;
+        }
+        renderListaAnexos();
+        estadoEl.textContent = `OCR completado para ${item.nombre}.`;
+      } catch (err) {
+        estadoEl.textContent = `Error en OCR (${item.nombre}): ${err.message}`;
+      }
     }
 
     async function cargarAnexos(forzar = false) {
       if (anexosCargados && !forzar) return;
       const estadoEl = document.getElementById('anexos-estado');
-      estadoEl.textContent = 'Consultando docs/anexos...';
+      const refs = getSavedRefs();
+      let manifestMap = {};
 
       try {
-        const manifestRes = await fetch(`${ANEXOS_PATH}/manifest.json`, { cache: 'no-store' });
-        if (manifestRes.ok) {
-          const manifestData = await manifestRes.json();
-          const items = (Array.isArray(manifestData) ? manifestData : []).map(entry => ({
-            nombre: entry.archivo || entry.file,
-            titulo: entry.titulo || formatearNombre(entry.archivo || entry.file),
-            url: `${ANEXOS_PATH}/${encodeURIComponent(entry.archivo || entry.file)}`
-          }));
-          if (items.length) {
-            anexosCargados = true;
-            renderListaAnexos(items);
-            return;
-          }
+        const mRes = await fetch(`${ANEXOS_PATH}/manifest.json`, { cache: 'no-store' });
+        if (mRes.ok) {
+          const mJson = await mRes.json();
+          (Array.isArray(mJson) ? mJson : []).forEach(entry => {
+            const key = entry.archivo || entry.file;
+            if (key) manifestMap[key] = entry;
+          });
         }
       } catch (_) {}
 
@@ -461,32 +545,85 @@
         const res = await fetch(apiUrl, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const files = await res.json();
-        const items = (Array.isArray(files) ? files : [])
+
+        anexosData = (Array.isArray(files) ? files : [])
           .filter(f => f.type === 'file' && f.name.toLowerCase() !== 'manifest.json')
-          .map(f => ({
-            nombre: f.name,
-            titulo: formatearNombre(f.name),
-            url: `${ANEXOS_PATH}/${encodeURIComponent(f.name)}`
-          }));
+          .map(f => {
+            const m = manifestMap[f.name] || {};
+            const saved = refs[f.name] || {};
+            return {
+              nombre: f.name,
+              titulo: saved.titulo || m.titulo || formatearNombre(f.name),
+              ocr: saved.ocr || m.ocr || '',
+              url: `${ANEXOS_PATH}/${encodeURIComponent(f.name)}`
+            };
+          });
+
         anexosCargados = true;
-        renderListaAnexos(items);
+        renderListaAnexos();
+        if (anexosData.length) mostrarEnVisor(0);
       } catch (err) {
-        estadoEl.textContent = `No se pudo leer vía API (${err.message}). Usa "Probar archivos locales" o sube manifest.json.`;
+        estadoEl.textContent = `No se pudo leer vía API (${err.message}). Usa "Agregar / probar archivos".`;
       }
     }
 
     document.getElementById('btn-recargar-anexos').addEventListener('click', () => cargarAnexos(true));
+    document.getElementById('btn-ocr-actual').addEventListener('click', () => {
+      if (anexoActualIdx >= 0) ejecutarOCR(anexoActualIdx);
+    });
+    document.getElementById('btn-ocr-todos').addEventListener('click', async () => {
+      for (let i = 0; i < anexosData.length; i++) {
+        if (esImagen(anexosData[i].nombre)) {
+          mostrarEnVisor(i);
+          renderListaAnexos();
+          await ejecutarOCR(i);
+        }
+      }
+    });
+
+    document.getElementById('btn-guardar-ref').addEventListener('click', () => {
+      if (anexoActualIdx < 0) return;
+      const nuevoTitulo = document.getElementById('input-ref-titulo').value.trim();
+      if (!nuevoTitulo) return;
+      const item = anexosData[anexoActualIdx];
+      item.titulo = nuevoTitulo;
+      saveRef(item.nombre, { titulo: nuevoTitulo, ocr: item.ocr || '' });
+      document.getElementById('visor-titulo').textContent = nuevoTitulo;
+      renderListaAnexos();
+    });
+
+    document.getElementById('btn-exportar-manifest').addEventListener('click', () => {
+      const payload = anexosData.map(item => ({
+        archivo: item.nombre,
+        titulo: item.titulo,
+        ocr: item.ocr || ''
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'manifest.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
     document.getElementById('input-anexos-local').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      const items = files.map(file => ({
-        nombre: file.name,
-        titulo: formatearNombre(file.name),
-        url: URL.createObjectURL(file)
-      }));
+      const refs = getSavedRefs();
+      const nuevos = files.map(file => {
+        const saved = refs[file.name] || {};
+        return {
+          nombre: file.name,
+          titulo: saved.titulo || formatearNombre(file.name),
+          ocr: saved.ocr || '',
+          url: URL.createObjectURL(file)
+        };
+      });
+      anexosData = [...nuevos, ...anexosData];
       anexosCargados = true;
-      renderListaAnexos(items);
+      renderListaAnexos();
+      mostrarEnVisor(0);
     });
   </script>
 </body>
